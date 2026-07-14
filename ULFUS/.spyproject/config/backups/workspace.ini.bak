@@ -1,0 +1,12 @@
+[workspace]
+restore_data_on_startup = True
+save_data_on_exit = True
+save_history = True
+save_non_project_files = False
+project_type = 'empty-project-type'
+recent_files = ['\\\\HYDRA-HOME\\HOME\\Beckeran\\Python\\ULFUS\\A-Scan.py', '\\\\HYDRA-HOME\\HOME\\Beckeran\\Python\\ULFUS\\uldat\\filehand.py', '\\\\HYDRA-HOME\\HOME\\Beckeran\\Python\\ULFUS\\uldat\\dathand.py', '\\\\HYDRA-HOME\\HOME\\Beckeran\\Python\\ULFUS\\uldat\\plthand.py', '\\\\HYDRA-HOME\\HOME\\Beckeran\\Python\\ULFUS\\A_scan Schaumstoffe.py', '\\\\HYDRA-HOME\\HOME\\Beckeran\\Python\\ULFUS\\A_scan with spectrum from asd_file.py', '\\\\HYDRA-HOME\\HOME\\Beckeran\\Python\\ULFUS\\A_scan&B_scan Grid from cwi_file.py']
+
+[main]
+version = 0.2.0
+recent_files = []
+

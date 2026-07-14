@@ -1,0 +1,158 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Dec 18 12:04:57 2025
+
+@author: beckeran
+"""
+
+'''reading Data from files'''
+
+import os
+from modules.readTrc import Trc
+import numpy as np
+
+'''Parameter'''
+data_prefix = 'data ='          #begin of DataCluster
+DS_prefix   = 'downsampling ='  #Line for Samplerate
+Gain_prefix = 'gain = '         #Line for Gain Value 
+SR_max = 240e6                  #Samplerate
+SAP_len = 10000e-9              #SAP length in seconds ()
+
+
+def read_data_asdfile(path,fName):
+    
+    meta={
+          "max_BSH" : 8192 #Amplitude resolution
+          }
+    os.chdir(path)
+    file = open(fName)
+    content = file.readlines()
+    
+    for i in range(len(content)):
+        dataline_prefix = 'data ='
+        SRline_prefix = 'downsampling ='
+        if content[i].startswith(dataline_prefix):
+            #print(['line is', i])
+            data_line = i
+        if content[i].startswith(SRline_prefix):
+            #print(['line is', i])
+            SR_line = i
+    
+    SR = content[SR_line]
+    SR = 240e6/(float((SR.replace(SRline_prefix,'').replace('"', ''))))
+    
+    Data = content[data_line]
+    dataprefix = Data.partition(">")[0]+Data.partition(">")[1]
+    # cut out Data from line content
+    Data = Data.removeprefix(dataprefix)
+    Data = Data.replace('"', '')
+    Data = Data.split()
+    #convert Data from str to int
+    Data = list(map(int,Data))
+    '''scaling Data to %BSH'''
+    for i, x in enumerate(Data):
+        Data[i] = (x/meta["max_BSH"])*100
+    
+    meta={"sr":SR}
+    
+    return Data, SR, meta
+
+def read_data_txtfile(path,fName):
+    os.chdir(path)
+    content = np.loadtxt(
+        fName,
+        delimiter=",",   
+        skiprows=5   
+    )
+    
+    values = content[:,1]
+    t = content[:,0]
+    t_off=t[0]
+    t-=t_off
+    
+    exc_SR = len(t)/max(t)
+    
+    return values, t, exc_SR
+
+def read_data_trcfile(path,fName):
+    
+    trc = Trc()
+    os.chdir(path)
+    datX, datY, d = trc.open(fName)
+    t_u = d["HORIZ_INTERVAL"]
+    t_off = d["HORIZ_OFFSET"] 
+    SR= round(1/t_u,0)
+    #let TimeData begin at actual 0s
+    datX = datX+abs(datX[0])
+    datY = list(datY)
+
+    return datY, SR, t_u, t_off
+
+def handle_preset(meas_path, meas_filename, new_values, aligned, save_signal,
+                  use_preset, rtol=1e-6, atol=1e-9):
+    """
+    use_preset = True  → Preset MUSS geladen werden (Fehler wenn nicht vorhanden)
+    use_preset = False → neue Parameter verwenden (Preset optional speichern)
+    """
+
+    preset_file = meas_filename.removesuffix('.asd') + '_preset.txt'
+    preset_path = os.path.join(meas_path, preset_file)
+
+    # --- FALL 1: Preset erzwingen ---
+    if use_preset:
+        if not os.path.exists(preset_path):
+            raise FileNotFoundError("Kein Preset vorhanden, bitte Preset erstellen")
+
+        print("Preset-Modus aktiv – lade Parameter")
+
+        try:
+            values = np.loadtxt(preset_path)
+
+            if values.shape != new_values.shape:
+                raise ValueError("Preset hat falsches Format")
+
+            return values, True
+
+        except Exception as e:
+            raise RuntimeError(f"Preset konnte nicht geladen werden: {e}")
+
+    # --- FALL 2: Manuelle Parameter ---
+    else:
+        print("Manueller Modus – verwende aktuelle Parameter")
+
+        old_values = None
+
+        if os.path.exists(preset_path):
+            try:
+                old_values = np.loadtxt(preset_path)
+
+                if old_values.shape != new_values.shape:
+                    raise ValueError
+            except Exception:
+                print("Preset fehlerhaft – wird überschrieben")
+                old_values = None
+
+        # Vergleich
+        save_needed = False
+
+        if old_values is None:
+            print("Kein gültiges Preset gefunden – erstelle neues")
+            save_needed = True
+        else:
+            if not np.allclose(new_values, old_values, rtol=rtol, atol=atol):
+                print("Parameter geändert – aktualisiere Preset")
+                save_needed = True
+            else:
+                print("Parameter unverändert – kein Speichern nötig")
+
+        # Speichern
+        if aligned and save_signal and save_needed:
+            np.savetxt(
+                preset_path,
+                new_values,
+                delimiter=", ",
+                fmt='%.4e'
+            )
+            print("Preset gespeichert")
+
+        return new_values, False
