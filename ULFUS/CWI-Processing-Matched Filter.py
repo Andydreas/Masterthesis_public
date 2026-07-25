@@ -12,9 +12,9 @@ Notes:
 """
 
 
-import modules.filehand as fh
-import modules.dathand as dh
-import modules.plthand as ph
+import modules.filehandling as fh
+import modules.dathandling as dh
+import modules.plthandling as ph
 
 import matplotlib.pyplot as plt
 import numpy as np

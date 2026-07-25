@@ -46,8 +46,8 @@ bscan_start = int(0)
 bscan_end = int(7000)
 
 # Grid position selection
-B_xpos = 'x12'
-A_xpos = 'x12'
+B_xpos = 'x2'
+A_xpos = 'x2'
 A_ypos = 'y10'
 B_ypos = 'y10'
 
@@ -56,13 +56,13 @@ f_low = 1e3
 f_high = 100e3
 
 # Excitation signal time window (µs)
-t1_exc = 50
-t2_exc = 330
+t1_exc = 100
+t2_exc = 375
 
 # File paths and names
 path = r"/local/master-thesis/Messungen/PK6 Flächenscans"
 exc_path = r"/local/master-thesis/Messungen/Anregungssignale/"
-exc_fName = r'Chirp_25kHzto75kHz_260us.txt'
+exc_fName = r'chirp.txt'
 
 # ============================================================================
 # DATA LOADING
@@ -70,7 +70,7 @@ exc_fName = r'Chirp_25kHzto75kHz_260us.txt'
 
 print("Loading data...")
 asd_fnames, cwi_fnames, txt_fnames = fh.getFilenames(path)
-sel_fname = cwi_fnames[2]
+sel_fname = cwi_fnames[4]
 meta, data_bytes = fh.getCWIdata(sel_fname)
 exc_sig, exc_t, exc_sr = fh.getexcTXTData(exc_path, exc_fName)
 
@@ -125,12 +125,6 @@ for i in range(ascans.shape[1]):
     ascans_ftd[:,i], ascans_env[:,i], ascans_mf[:,i], ascans_mf_env[:,i]  = prc.aScanProcessingMF(
         meta, ascans[:,i], exc_rs, f_low, f_high, dist_flag
     )
-
-
-#=============================================================================
-#
-#=============================================================================
-
 
 
 # ============================================================================
@@ -206,10 +200,10 @@ ph.plotAscanComparison_envelope_overlay(meta, a_scan[ascan_start:ascan_end],
 
 # B-Scan comparisons
 print("  4. B-Scan: Envelope only")
-ph.plotBscanComparison_envelope(meta, bscan_env, bscan_start, bscan_end, B_xpos,'hanning', plot_title=plot_title)
+ph.plotBscanComparison_envelope(meta, bscan_env, bscan_start, bscan_end, B_xpos,'kaiser', plot_title=plot_title)
 
 print("  5. B-Scan: Matched Filter only")
-ph.plotBscanComparison_matchedfilter(meta, bscan_mf_env, bscan_start, bscan_end, B_xpos,'hanning', plot_title=plot_title)
+ph.plotBscanComparison_matchedfilter(meta, bscan_mf_env, bscan_start, bscan_end, B_xpos,'kaiser', plot_title=plot_title)
 
 # print("  6. B-Scan: Side-by-side comparison")
 # ph.plotBscanComparison_sidebyside(meta, bscan_env, bscan_mf_env, bscan_start, bscan_end, B_xpos, plot_title=plot_title)

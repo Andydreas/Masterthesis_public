@@ -10,11 +10,7 @@ Datahandling for cwi files from ULFUS
 
 AI USAGE DECLARATION:
 - AI Agent: GitHub Copilot using Claude Haiku 4.5
-- AI Modifications: Signal processing enhancements (Mar 24-25)
-  * Matched filter normalization using Pearson correlation style
-  * Envelope detection for matched filter output integration
-  * Absolute value preprocessing for envelope compatibility
-  * Code refactoring and documentation improvements
+- AI Modifications: Code refactoring and documentation improvements
 - User-Written Core: Original signal processing framework
   * CWI data conversion (CWI2ascans)
   * DataFrame data structure management (aScan2df, df2Cscan)

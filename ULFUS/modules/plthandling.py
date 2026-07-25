@@ -444,17 +444,19 @@ def plotBscanComparison_envelope(meta, data_env, bscan_start, bscan_end, B_pos, 
     else:
         subtitle = f'B-Scan Envelope - Slice through {B_pos}'
     
-    ax.set_title(subtitle, fontsize=11)
-    ax.set_ylabel('Time of Flight [µs]', fontsize=10)
-    ax.set_xlabel('Position', fontsize=10)
+    ax.set_title(subtitle, fontsize=14)
+    ax.set_ylabel('Time of Flight [µs]', fontsize=12)
+    ax.set_xlabel('Position', fontsize=12)
     ax.grid(True, lw=0.1, color='white')
-    img = ax.imshow(data_plot, cmap='jet', vmin=0, vmax=vmax, origin='lower',
+    img = ax.imshow(data_plot, cmap='turbo', vmin=5, vmax=vmax, origin='lower',
                     interpolation=interpolation, aspect='auto', extent=[0, x_size, t[0], t[-1]])
     cbar = plt.colorbar(img, ax=ax)
-    cbar.set_label('Amplitude (%BSH)', fontsize=9)
+    ticks = np.arange(5, 105, step=5)
+    cbar.set_ticks(ticks)
+    cbar.set_label('Amplitude (%BSH)', fontsize=12)
     cbar.ax.tick_params(labelsize=8)
     ax.set_xticks(pos_xlabels)
-    ax.set_xticklabels(xlabels, fontsize=8,rotation = 45)
+    ax.set_xticklabels(xlabels, fontsize=8,rotation = 90)
     ax.set_yticks(pos_ylabels)
     ax.set_yticklabels(ylabels.astype(int), fontsize=8)
     ax.invert_yaxis()
@@ -490,22 +492,24 @@ def plotBscanComparison_matchedfilter(meta, data_mf_env, bscan_start, bscan_end,
     
     # Add main title and subtitle
     if plot_title:
-        fig.suptitle(plot_title, fontsize=14, fontweight='bold')
+        fig.suptitle(plot_title, fontsize=12, fontweight='bold')
         subtitle = f'B-Scan Matched Filter (Enveloped) - Slice through {B_pos}'
     else:
         subtitle = f'B-Scan Matched Filter (Enveloped) - Slice through {B_pos}'
     
-    ax.set_title(subtitle, fontsize=11)
+    ax.set_title(subtitle, fontsize=12)
     ax.set_ylabel('Time of Flight [µs]', fontsize=10)
     ax.set_xlabel('Position', fontsize=10)
     ax.grid(True, lw=0.1, color='white')
-    img = ax.imshow(data_plot, cmap='jet', vmin=0, vmax=vmax, origin='lower',
+    img = ax.imshow(data_plot, cmap='turbo', vmin=0.05, vmax=vmax, origin='lower',
                     interpolation=interpolation, aspect='auto', extent=[0, x_size, t[0], t[-1]])
     cbar = plt.colorbar(img, ax=ax)
-    cbar.set_label('r-factor', fontsize=9)
+    ticks = np.arange(0.05, 1.05, step=0.05)
+    cbar.set_ticks(ticks)
+    cbar.set_label('Corr. [100%]', fontsize=10)
     cbar.ax.tick_params(labelsize=8)
     ax.set_xticks(pos_xlabels)
-    ax.set_xticklabels(xlabels, fontsize=8,rotation = 45)
+    ax.set_xticklabels(xlabels, fontsize=8,rotation = 90)
     ax.set_yticks(pos_ylabels)
     ax.set_yticklabels(ylabels.astype(int), fontsize=8)
     ax.invert_yaxis()
@@ -546,16 +550,18 @@ def plotBscanComparison_sidebyside(meta, data_env, data_mf_env, bscan_start, bsc
     
     # Add main title if provided
     if plot_title:
-        fig.suptitle(plot_title, fontsize=14, fontweight='bold')
+        fig.suptitle(plot_title, fontsize=12, fontweight='bold')
     
     ax1.set_title(f'B-Scan Envelope - {B_pos}', fontsize=12, fontweight='bold')
     ax1.set_ylabel('Time of Flight [µs]', fontsize=10)
     ax1.set_xlabel('Position', fontsize=10)
     ax1.grid(True, lw=0.1, color='white')
-    img1 = ax1.imshow(env_plot, cmap='jet', vmin=0, vmax=vmax_env, origin='lower',
+    img1 = ax1.imshow(env_plot, cmap='turbo', vmin=0, vmax=vmax_env, origin='lower',
                       interpolation=interpolation, aspect='auto', extent=[0, x_size, t[0], t[-1]])
     cbar1 = plt.colorbar(img1, ax=ax1)
-    cbar1.set_label('Amplitude (%BSH)', fontsize=9)
+    ticks = np.linspace(mf_plot.min(), mf_plot.max(), num=10)
+    cbar1.set_ticks(ticks)
+    cbar1.set_label('Amplitude (%BSH)', fontsize=10)
     cbar1.ax.tick_params(labelsize=8)
     
     ax2.set_title(f'B-Scan Matched Filter (Enveloped) - {B_pos}', fontsize=12, fontweight='bold')
@@ -565,7 +571,7 @@ def plotBscanComparison_sidebyside(meta, data_env, data_mf_env, bscan_start, bsc
     img2 = ax2.imshow(mf_plot, cmap='jet', vmin=0, vmax=vmax_mf, origin='lower',
                       interpolation=interpolation, aspect='auto', extent=[0, x_size, t[0], t[-1]])
     cbar2 = plt.colorbar(img2, ax=ax2)
-    cbar2.set_label('r-factor', fontsize=9)
+    cbar2.set_label('r-factor', fontsize=10)
     cbar2.ax.tick_params(labelsize=8)
     
     for ax in [ax1, ax2]:

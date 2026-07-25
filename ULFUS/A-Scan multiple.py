@@ -56,9 +56,9 @@ else:
 asd_fnames, cwi_fnames, txt_fNames = fh.getFilenames(path)
 print(asd_fnames)
 
-filenrs = (1,14,17,21,31,39,48)
-heights = (450,450,450,450,450,450,420)
-colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#17becf'] 
+filenrs = (1,14,31,39,48)
+heights = (450,450,450,450,420)
+colors = ['red', 'blue', 'green', 'violet', 'teal'] 
 snrs_el = np.zeros(len(filenrs))
 snrs_total = np.zeros(len(filenrs))
 t_peaks = np.zeros(len(filenrs))
@@ -213,4 +213,4 @@ print(f'amplitudes {amps} %BSH')
 print(f'average of peak height {avg_peak} dB')
 print(f'average of electric snr {avg_snr_el} dB')
 print(f'average of total snr {avg_snr_total}')
-np.savetxt('Metrics.txt',(snrs_el,snrs_total,t_peaks,avg_snr_el,avg_snr_el,avg_snr_total) )
+# np.savetxt('Metrics.txt',(snrs_el,snrs_total,t_peaks,avg_snr_el,avg_snr_el,avg_snr_total) )

@@ -32,13 +32,13 @@ if platform.system()=="Windows":
     meas_path = r'C:\Users\dr34s\Documents\Master-Thesis\Messungen\Granittisch_Transmission'
     exc_path = r'C:\Users\dr34s\Documents\Master-Thesis\Messungen\Anregungssignale'
 else:
-    meas_path = r'/local/master-thesis/Messungen/PK1 Transmission/13_03_26 Messungen neu/'
+    meas_path = r'/local/master-thesis/Messungen/Brückenteil/'
     exc_path = r'/local/master-thesis/Messungen/Anregungssignale'
 
 fnames_asd, fNames_txt = fh.getFilenames(meas_path,exc_path)
 
-exc_filename = r'chirp.txt'
-meas_filename = r'chirp25khz75kHz_260us.asd'
+exc_filename = r'barker5.txt'
+meas_filename = r'Barker5 Trans Pkt3.asd'
 content = os.listdir(meas_path)
 
 # Delay time in transducer protector: 0.9 μs
@@ -54,6 +54,7 @@ invert      = False
 processing  = True
 aligned     = True
 TOF_diff    = True
+manual_offset = True
 
 align_amp=0.2
 xlim=1000
@@ -61,7 +62,9 @@ xlim=1000
 t1_exc = 100
 t2_exc = t1_exc + 260
 t_exc_dur = t2_exc - t1_exc
+
 t_exc_offset=0
+t_man_offset=5
 '----------define ROI----------------'
 t11_ROI = 398                       #start of Signal
 t12_ROI = t11_ROI + t_exc_dur           #end of Signal
@@ -72,6 +75,10 @@ t32_ROI = 250                           #end of electric noise win
 t41_ROI = 1500                           #start of rep echo
 t42_ROI = 1600                           #end of rep echo
 
+distance1=1
+height1=0.05
+distance2=1
+height2=0.01
 # if use_preset == False and aligned == True:
 #     inp = input('stretch Signal by µs []: ')
 #     t_exc_offset = float(inp)
@@ -99,6 +106,9 @@ t_exc_dur += t_exc_offset
 # Werte zurückschreiben
 t1_exc, t2_exc, t11_ROI, t12_ROI, t21_ROI, t22_ROI, t31_ROI, t32_ROI, t41_ROI, t42_ROI, t_exc_offset, invert, TOF_diff = values
 print(f"t1_exct:{t1_exc}\nt2_exc:{t2_exc}\nt11_ROI:{t11_ROI}\nt12_ROI:{t12_ROI}\nt21_ROI:{t21_ROI}\nt22_ROI:{t12_ROI}\nt_exc_offset:{t_exc_offset}\ninvert:{invert}")
+
+if manual_offset==True:
+    t_exc_offset=t_man_offset
 
 meas_sig, meas_SR, meta  = fh.read_data_asdfile(meas_path, meas_filename)
 exc_sig, exc_t, exc_t_off, exc_SR  = fh.read_data_txtfile(exc_path, exc_filename)
@@ -244,10 +254,7 @@ elif aligned == True:
     #=========================
     # PEAK FINDING
     #=========================
-    distance1=100
-    height1=0.01
-    distance2=100
-    height2=0.001
+
     meas_peaks,(meas_max,t_meas_max) = prc.Peak_find_helper(np.array(meas_sig), (t_ROI[0],t_ROI[-1]+10e-6), t, 
                                                                 distance1, height1)
     cor_peaks,(cor_max,t_cor_max) = prc.Peak_find_helper(cor_sig, (t_ROI[0],t_ROI[-1]+10e-6), t, 

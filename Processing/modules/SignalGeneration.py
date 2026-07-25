@@ -71,11 +71,9 @@ def genBarker13(A, f0, sr):
     chips = []
     for bit in seq:
         chips.append(A * bit * chip)
-    signal = np.concat(chips)
+    signal = np.concatenate(chips)
     t = np.linspace(0,((1/f0)*N),len(signal))
 
-    signal = np.concatenate(chips)
-    
     return signal, t
 
 def genBarker5(A, f0, sr):
@@ -88,10 +86,10 @@ def genBarker5(A, f0, sr):
     chips = []
     for bit in seq:
         chips.append(A * bit * chip)
-    signal = np.concat(chips)
+    signal = np.concatenate(chips)
     t = np.linspace(0,((1/f0)*N),len(signal))
 
-    signal = np.concatenate(chips)
+    
     
     return signal, t
 

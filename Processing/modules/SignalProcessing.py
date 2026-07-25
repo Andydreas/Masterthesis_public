@@ -79,11 +79,12 @@ def XducerModel(signal, sig_mag, sig_freq):
     TRDC_W +=1.3e3
     # output_sp = sig_mag * TRDC_H
     # output = np.fft.irfft(np.fft.ifftshift(output_sp),len(signal),norm='ortho')
-    trf = np.fft.fftshift(np.fft.irfft(np.fft.ifftshift(TRDC_H),len(signal),norm='backward'))
-    plt.plot(trf)
+    trf = np.fft.fftshift(np.fft.irfft(np.fft.ifftshift(TRDC_H),len(signal),norm='ortho'))
+    # trf/=max(trf)
+    # plt.plot(trf)
     output = np.convolve(signal, trf, mode='same')
     output/=max(output)
-    # output*=max(signal)
+    output*=max(signal)
     
     pars  = (TRDC_W,TRDC_H)
     

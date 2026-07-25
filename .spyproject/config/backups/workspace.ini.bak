@@ -4,7 +4,7 @@ save_data_on_exit = True
 save_history = True
 save_non_project_files = False
 project_type = 'empty-project-type'
-recent_files = ['Processing/Post-Processing_v2.py', 'ULFUS/A-Scan.py', 'Processing/Signal_GenSim.py', 'Processing/modules/SignalProcessing.py', 'Processing/predistortion.py', 'Processing/modules/PlotTools.py', 'A-Scan multiple.py']
+recent_files = ['Processing/Post-Processing_v2.py', 'Processing/modules/SignalGeneration.py', 'Processing/modules/FileHandling.py', 'ULFUS/CWI-Processing-Matched Filter_v2.py', 'ULFUS/modules/filehandling.py', 'ULFUS/modules/SignalProcessing.py']
 
 [main]
 version = 0.2.0
